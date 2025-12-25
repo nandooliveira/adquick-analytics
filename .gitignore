@@ -100,4 +100,14 @@ tmp/bootsnap*
 # Ignore solid queue files
 /tmp/solid_queue*
 
+# Python
 *.pyc
+*.pyo
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+etl/venv/
+etl/reports/*.json
+etl/reports/*.txt
+etl/reports/*.csv

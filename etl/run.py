@@ -1,11 +1,7 @@
 #!/usr/bin/env python3
 """
-ETL Pipeline Runner
-Main script to execute the complete ETL process for Campaign Exposure Analytics
-
-Usage:
-    python etl/run.py                    # Full pipeline with database loading
-    python etl/run.py --skip-db          # Skip database loading step
+ETL Pipeline Runner - Task 1
+Loads and cleans campaign, play log, and movement data
 """
 import os
 import sys

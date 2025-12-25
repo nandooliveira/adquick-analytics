@@ -60,7 +60,7 @@ This will:
 - Load data directly into SQLite (60K+ records/sec)
 - Generate quality reports
 
-#### Step 2: Calculate Exposures (7-15 minutes)
+#### Step 2: Calculate Exposures (15-20 minutes)
 
 ```bash
 ./venv/bin/python exposure_calculator.py
@@ -136,7 +136,7 @@ Open browser to: **http://localhost:3000/dashboard**
 
 ### Task 3: Interactive Dashboard
 
-**Technologies**: Ruby on Rails, Chartkick, Leaflet.js
+**Technologies**: Ruby on Rails, Chartkick, Chart.js, Leaflet.js
 
 **Visualizations**:
 
@@ -371,10 +371,3 @@ AdQuick Analytics Challenge - December 2025
 ## 📄 License
 
 This project was created as part of a coding challenge.
-
----
-
-**Total Development Time**: ~4 hours
-**Lines of Code**: ~2,500
-**Test Coverage**: RSpec models and integration tests
-**Performance**: Production-ready for 5M+ records

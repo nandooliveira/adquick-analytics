@@ -2,14 +2,6 @@
 """
 Exposure Calculator - Task 2
 Calculates ad exposure metrics by matching movements to play logs
-
-Features:
-- Parallel processing using all CPU cores (5-8x speedup)
-- Temporal and spatial filtering for efficiency
-- Vectorized distance calculations with numpy
-- Automatic database storage with indexes for dashboard
-
-Performance: Process 344K play logs in 7-15 minutes
 """
 
 import pandas as pd

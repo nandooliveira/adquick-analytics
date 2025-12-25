@@ -177,15 +177,6 @@
 </div>
 
 <script>
-  // Debug: Check if Chartkick is loaded
-  console.log('Chartkick loaded?', typeof Chartkick !== 'undefined');
-  console.log('Chart.js loaded?', typeof Chart !== 'undefined');
-
-  // Debug: Log data
-  console.log('Campaign stats:', <%= raw @campaign_stats.to_json %>);
-  console.log('Hourly data:', <%= raw @hourly_data.to_json %>);
-  console.log('Daily data size:', <%= @daily_data.size %>);
-
   // Initialize map
   document.addEventListener('DOMContentLoaded', function() {
     // Center map on NYC (approximate center of data)
