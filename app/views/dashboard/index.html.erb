@@ -1,0 +1,277 @@
+<div class="header">
+  <div class="container">
+    <h1>📊 AdQuick Analytics Dashboard</h1>
+    <p>Interactive exposure analytics and campaign performance insights</p>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Filters -->
+  <div class="filters">
+    <h3>🔍 Filters</h3>
+    <%= form_with url: dashboard_index_path, method: :get, local: true do |f| %>
+      <div class="filter-group">
+        <div class="filter-item">
+          <label>Campaigns</label>
+          <%= select_tag 'campaigns[]',
+              options_for_select(@campaigns, @selected_campaigns),
+              multiple: true,
+              size: 5,
+              include_blank: 'All Campaigns' %>
+        </div>
+
+        <div class="filter-item">
+          <label>Start Date</label>
+          <%= date_field_tag :start_date, @start_date, class: 'form-control' %>
+        </div>
+
+        <div class="filter-item">
+          <label>End Date</label>
+          <%= date_field_tag :end_date, @end_date, class: 'form-control' %>
+        </div>
+
+        <div class="filter-item">
+          <%= submit_tag 'Apply Filters', class: 'btn' %>
+          <%= link_to 'Clear', dashboard_index_path, class: 'btn btn-secondary' %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Key Metrics -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>Total Exposures</h3>
+      <p class="value"><%= number_with_delimiter(@total_exposures) %></p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Unique Users</h3>
+      <p class="value"><%= number_with_delimiter(@unique_users) %></p>
+      <p class="subtitle">Avg: <%= (@total_exposures.to_f / @unique_users).round(1) %> exposures/user</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Campaigns</h3>
+      <p class="value"><%= @campaign_stats.count %></p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Date Range</h3>
+      <p class="value" style="font-size: 1.2rem;">
+        <%= @date_range[0]&.strftime('%b %d') %> - <%= @date_range[1]&.strftime('%b %d, %Y') %>
+      </p>
+    </div>
+  </div>
+
+  <!-- Campaign Overview -->
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h2>📊 Total Exposures by Campaign</h2>
+      <%= column_chart @campaign_stats,
+          thousands: ",",
+          colors: ['#667eea', '#764ba2', '#f093fb', '#4facfe'] %>
+    </div>
+
+    <div class="chart-card">
+      <h2>💰 Campaign Efficiency (Exposures per $)</h2>
+      <%= bar_chart @campaign_efficiency,
+          thousands: ",",
+          suffix: " exp/$",
+          colors: ['#f093fb'] %>
+    </div>
+  </div>
+
+  <!-- Temporal Analysis -->
+  <div class="chart-grid">
+    <div class="chart-card full-width">
+      <h2>📅 Exposures Over Time</h2>
+      <%= line_chart @daily_data,
+          thousands: ",",
+          xtitle: "Date",
+          ytitle: "Exposures",
+          colors: ['#667eea'] %>
+    </div>
+
+    <div class="chart-card">
+      <h2>🕐 Hourly Distribution</h2>
+      <%= area_chart @hourly_data,
+          thousands: ",",
+          xtitle: "Hour of Day",
+          ytitle: "Exposures",
+          colors: ['#764ba2'] %>
+    </div>
+
+    <div class="chart-card">
+      <h2>📈 Exposures per User Distribution</h2>
+      <%
+        # Group exposure counts into buckets for histogram-like visualization
+        distribution = @exposures_per_user.first(1000).group_by { |count| (count / 50) * 50 }
+                                          .transform_values(&:count)
+                                          .sort
+                                          .to_h
+      %>
+      <%= column_chart distribution,
+          thousands: ",",
+          xtitle: "Exposures per User (buckets)",
+          ytitle: "Number of Users",
+          colors: ['#4facfe'] %>
+    </div>
+  </div>
+
+  <% if @device_breakdown.any? %>
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h2>📱 Device Type Breakdown</h2>
+      <%= pie_chart @device_breakdown,
+          thousands: ",",
+          donut: true,
+          colors: ['#667eea', '#764ba2', '#f093fb', '#4facfe'] %>
+    </div>
+  </div>
+  <% end %>
+
+  <!-- Geographic Visualization -->
+  <div class="chart-card full-width">
+    <h2>🗺️ Geographic Distribution</h2>
+    <div id="map"></div>
+  </div>
+
+  <!-- Top Users Table -->
+  <div class="chart-card full-width">
+    <h2>👥 Top 10 Users by Exposure Count</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>User ID</th>
+            <th>Total Exposures</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @top_users.each_with_index do |(user_id, count), index| %>
+            <tr>
+              <td><strong>#<%= index + 1 %></strong></td>
+              <td><%= user_id %></td>
+              <td><%= number_with_delimiter(count) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Play Log Timeline -->
+  <div class="chart-card full-width">
+    <h2>🎬 Play Log Timeline</h2>
+    <p style="color: #666; margin-bottom: 1rem;">
+      Showing active play periods across all campaigns
+    </p>
+    <%= line_chart @play_log_timeline,
+        thousands: ",",
+        xtitle: "Date",
+        ytitle: "Active Play Logs",
+        colors: ['#f093fb'] %>
+  </div>
+</div>
+
+<script>
+  // Debug: Check if Chartkick is loaded
+  console.log('Chartkick loaded?', typeof Chartkick !== 'undefined');
+  console.log('Chart.js loaded?', typeof Chart !== 'undefined');
+
+  // Debug: Log data
+  console.log('Campaign stats:', <%= raw @campaign_stats.to_json %>);
+  console.log('Hourly data:', <%= raw @hourly_data.to_json %>);
+  console.log('Daily data size:', <%= @daily_data.size %>);
+
+  // Initialize map
+  document.addEventListener('DOMContentLoaded', function() {
+    // Center map on NYC (approximate center of data)
+    const map = L.map('map').setView([40.7580, -73.9855], 12);
+
+    // Add OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors',
+      maxZoom: 18
+    }).addTo(map);
+
+    // Campaign colors
+    const campaignColors = {
+      'Brand Awareness': '#667eea',
+      'Holiday Special': '#764ba2',
+      'Summer Sale': '#f093fb',
+      'Tech Launch': '#4facfe'
+    };
+
+    // Add play log locations with radius circles
+    const playLogLocations = <%= raw @play_log_locations.to_json %>;
+    playLogLocations.forEach(([lat, lng, radius, campaign]) => {
+      // Convert to numbers
+      lat = parseFloat(lat);
+      lng = parseFloat(lng);
+      radius = parseFloat(radius);
+
+      L.circle([lat, lng], {
+        color: campaignColors[campaign] || '#999',
+        fillColor: campaignColors[campaign] || '#999',
+        fillOpacity: 0.1,
+        radius: radius,
+        weight: 2
+      }).addTo(map).bindPopup(`
+        <strong>${campaign}</strong><br>
+        Coverage: ${radius}m radius
+      `);
+    });
+
+    // Add exposure locations (sample)
+    const exposureLocations = <%= raw @exposure_locations.to_json %>;
+    const clusterSize = Math.max(1, Math.floor(exposureLocations.length / 500));
+
+    exposureLocations.filter((_, i) => i % clusterSize === 0).forEach(([lat, lng, campaign]) => {
+      // Convert to numbers
+      lat = parseFloat(lat);
+      lng = parseFloat(lng);
+
+      L.circleMarker([lat, lng], {
+        radius: 3,
+        fillColor: campaignColors[campaign] || '#999',
+        color: '#fff',
+        weight: 1,
+        opacity: 0.8,
+        fillOpacity: 0.6
+      }).addTo(map).bindPopup(`
+        <strong>Exposure</strong><br>
+        Campaign: ${campaign}<br>
+        Location: ${lat.toFixed(4)}, ${lng.toFixed(4)}
+      `);
+    });
+
+    // Add legend
+    const legend = L.control({position: 'bottomright'});
+    legend.onAdd = function(map) {
+      const div = L.DomUtil.create('div', 'legend');
+      div.innerHTML = '<h4 style="margin: 0 0 10px 0;">Legend</h4>';
+
+      Object.entries(campaignColors).forEach(([campaign, color]) => {
+        div.innerHTML += `
+          <div class="legend-item">
+            <div class="legend-color" style="background: ${color};"></div>
+            <span>${campaign}</span>
+          </div>
+        `;
+      });
+
+      div.innerHTML += `
+        <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #ddd;">
+          <small>🔵 Circles = Play log coverage</small><br>
+          <small>• Dots = Exposure locations</small>
+        </div>
+      `;
+
+      return div;
+    };
+    legend.addTo(map);
+  });
+</script>

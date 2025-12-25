@@ -1,1 +1,47 @@
-<h1>Hello World</h1>
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 800px; margin: 4rem auto; padding: 2rem;">
+  <div style="text-align: center; margin-bottom: 3rem;">
+    <h1 style="font-size: 3rem; margin: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+      📊 AdQuick Analytics
+    </h1>
+    <p style="font-size: 1.2rem; color: #666; margin-top: 1rem;">
+      Out-of-Home Advertising Exposure Analytics Platform
+    </p>
+  </div>
+
+  <div style="background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+    <h2 style="margin-top: 0;">🎯 Quick Stats</h2>
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 1.5rem;">
+      <div style="padding: 1.5rem; background: #f8f9fa; border-radius: 8px;">
+        <div style="font-size: 2rem; font-weight: bold; color: #667eea;"><%= number_with_delimiter(Movement.count) %></div>
+        <div style="color: #666; margin-top: 0.5rem;">Movement Records</div>
+      </div>
+      <div style="padding: 1.5rem; background: #f8f9fa; border-radius: 8px;">
+        <div style="font-size: 2rem; font-weight: bold; color: #764ba2;"><%= number_with_delimiter(PlayLog.count) %></div>
+        <div style="color: #666; margin-top: 0.5rem;">Play Logs</div>
+      </div>
+      <div style="padding: 1.5rem; background: #f8f9fa; border-radius: 8px;">
+        <div style="font-size: 2rem; font-weight: bold; color: #f093fb;"><%= number_with_delimiter(Exposure.count) %></div>
+        <div style="color: #666; margin-top: 0.5rem;">Exposures Calculated</div>
+      </div>
+      <div style="padding: 1.5rem; background: #f8f9fa; border-radius: 8px;">
+        <div style="font-size: 2rem; font-weight: bold; color: #4facfe;"><%= Campaign.count %></div>
+        <div style="color: #666; margin-top: 0.5rem;">Active Campaigns</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align: center;">
+    <%= link_to '📊 View Analytics Dashboard', dashboard_index_path,
+        style: 'display: inline-block; padding: 1rem 3rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 1.1rem; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4); transition: transform 0.2s;' %>
+  </div>
+
+  <div style="margin-top: 3rem; padding: 1.5rem; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #667eea;">
+    <h3 style="margin-top: 0;">📚 Documentation</h3>
+    <ul style="line-height: 1.8;">
+      <li><%= link_to 'Main README', 'https://github.com/yourusername/adquick', style: 'color: #667eea; text-decoration: none;' %></li>
+      <li><%= link_to 'ETL Pipeline Documentation', '/etl/README.md', style: 'color: #667eea; text-decoration: none;' %></li>
+      <li><%= link_to 'Exposure Calculation Details', '/EXPOSURE_CALCULATION.md', style: 'color: #667eea; text-decoration: none;' %></li>
+      <li><%= link_to 'Dashboard Guide', '/DASHBOARD.md', style: 'color: #667eea; text-decoration: none;' %></li>
+    </ul>
+  </div>
+</div>
