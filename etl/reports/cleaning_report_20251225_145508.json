@@ -1,0 +1,83 @@
+{
+  "generated_at": "2025-12-25T14:55:43.396280",
+  "summary": {
+    "movement_data": {
+      "initial_rows": 4857000,
+      "removed_critical_missing": 0,
+      "removed_invalid_coords": 0,
+      "removed_missing_coords": 0,
+      "removed_future_timestamps": 0,
+      "removed_duplicates": 32960,
+      "filled_device_type": 0,
+      "final_rows": 4819172,
+      "rows_removed": 37828,
+      "removal_percentage": 0.78
+    },
+    "play_logs": {
+      "initial_rows": 345000,
+      "removed_critical_missing": 346,
+      "removed_invalid_windows": 0,
+      "filled_end_time": 0,
+      "removed_invalid_coords": 0,
+      "removed_missing_coords": 0,
+      "removed_invalid_radius": 0,
+      "filled_radius": 0,
+      "removed_negative_budget": 0,
+      "removed_duplicates": 0,
+      "final_rows": 344320,
+      "rows_removed": 680,
+      "removal_percentage": 0.2
+    },
+    "campaigns": {
+      "initial_rows": 4,
+      "removed_missing_id": 0,
+      "removed_invalid_dates": 0,
+      "removed_negative_budget": 0,
+      "removed_duplicates": 0,
+      "final_rows": 4,
+      "rows_removed": 0,
+      "removal_percentage": 0.0
+    }
+  },
+  "cleaned_datasets": {
+    "movement_data": {
+      "rows": 4819172,
+      "columns": 5,
+      "column_names": [
+        "user_id",
+        "timestamp",
+        "latitude",
+        "longitude",
+        "device_type"
+      ]
+    },
+    "play_logs": {
+      "rows": 344320,
+      "columns": 10,
+      "column_names": [
+        "play_log_id",
+        "unit_id",
+        "campaign_id",
+        "campaign_name",
+        "play_start_time",
+        "play_end_time",
+        "latitude",
+        "longitude",
+        "radius_meters",
+        "budget"
+      ]
+    },
+    "campaigns": {
+      "rows": 4,
+      "columns": 6,
+      "column_names": [
+        "campaign_id",
+        "campaign_name",
+        "start_date",
+        "end_date",
+        "budget",
+        "target_demographic"
+      ]
+    }
+  }
+}

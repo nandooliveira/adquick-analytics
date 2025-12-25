@@ -4,11 +4,13 @@ ETL Pipeline Runner
 Main script to execute the complete ETL process for Campaign Exposure Analytics
 
 Usage:
-    python etl/run.py
+    python etl/run.py                    # Full pipeline with database loading
+    python etl/run.py --skip-db          # Skip database loading step
 """
 import os
 import sys
 import json
+import sqlite3
 from datetime import datetime
 
 # Add the project root to the Python path
@@ -58,8 +60,155 @@ def save_cleaned_data(datasets: dict):
             print(f"   (CSV copy: {filepath_csv})")
 
 
+def load_into_database(datasets: dict, db_path: str = 'storage/development.sqlite3'):
+    """
+    Load cleaned datasets directly into SQLite database
+    This is MUCH faster than Rails seed scripts!
+
+    Args:
+        datasets: Dictionary of cleaned DataFrames
+        db_path: Path to SQLite database
+    """
+    print("\n" + "▶" * 30)
+    print("STEP 4: LOADING INTO DATABASE")
+    print("▶" * 30)
+
+    if not os.path.exists(db_path):
+        print(f"\n⚠️  Database not found: {db_path}")
+        print("   Run 'rails db:create db:migrate' first")
+        return
+
+    print(f"\n📍 Target database: {db_path}")
+
+    # Connect to database
+    conn = sqlite3.connect(db_path)
+
+    try:
+        # Clear existing data
+        print("\n🗑️  Clearing existing data...")
+        conn.execute("DELETE FROM movements")
+        conn.execute("DELETE FROM play_logs")
+        conn.execute("DELETE FROM campaigns")
+        conn.commit()
+        print("✓ Database cleared")
+
+        overall_start = datetime.now()
+
+        # 1. Load Campaigns
+        if 'campaigns' in datasets and datasets['campaigns'] is not None:
+            print("\n📊 Loading Campaigns...")
+            df = datasets['campaigns'].copy()
+
+            # Map columns to database schema
+            df = df.rename(columns={'campaign_name': 'name'})
+            df['created_at'] = datetime.now()
+            df['updated_at'] = datetime.now()
+
+            columns = ['campaign_id', 'name', 'start_date', 'end_date',
+                      'budget', 'target_demographic', 'created_at', 'updated_at']
+
+            # Use smaller chunksize to avoid "too many SQL variables" error
+            # SQLite limit is ~999 variables, with 8 columns that's ~120 rows per chunk
+            df[columns].to_sql('campaigns', conn, if_exists='append',
+                              index=False, method='multi', chunksize=100)
+
+            print(f"✓ Loaded {len(df):,} campaigns")
+
+        # 2. Load Play Logs
+        if 'play_logs' in datasets and datasets['play_logs'] is not None:
+            print("\n📊 Loading Play Logs...")
+            start_time = datetime.now()
+
+            df = datasets['play_logs'].copy()
+            df['created_at'] = datetime.now()
+            df['updated_at'] = datetime.now()
+
+            # Optimize SQLite for bulk insert
+            conn.execute("PRAGMA synchronous = OFF")
+            conn.execute("PRAGMA journal_mode = MEMORY")
+
+            columns = ['play_log_id', 'unit_id', 'campaign_id', 'campaign_name',
+                      'play_start_time', 'play_end_time', 'latitude', 'longitude',
+                      'radius_meters', 'budget', 'created_at', 'updated_at']
+
+            # 12 columns * 80 rows = 960 variables (under SQLite limit of 999)
+            df[columns].to_sql('play_logs', conn, if_exists='append',
+                              index=False, method='multi', chunksize=80)
+
+            conn.execute("PRAGMA synchronous = NORMAL")
+            conn.commit()
+
+            elapsed = (datetime.now() - start_time).total_seconds()
+            rate = len(df) / elapsed if elapsed > 0 else 0
+            print(f"✓ Loaded {len(df):,} play logs in {elapsed:.1f}s ({rate:,.0f} records/sec)")
+
+        # 3. Load Movements (LARGE DATASET - optimized)
+        if 'movement_data' in datasets and datasets['movement_data'] is not None:
+            print("\n📊 Loading Movements...")
+            print("   ⚡ Using optimized bulk insert for millions of records...")
+            start_time = datetime.now()
+
+            df = datasets['movement_data'].copy()
+            df['created_at'] = datetime.now()
+            df['updated_at'] = datetime.now()
+
+            total_rows = len(df)
+
+            # Maximum performance settings
+            conn.execute("PRAGMA synchronous = OFF")
+            conn.execute("PRAGMA journal_mode = MEMORY")
+            conn.execute("PRAGMA temp_store = MEMORY")
+            conn.execute("PRAGMA cache_size = 1000000")
+
+            # Load in chunks with progress
+            # 7 columns * 140 rows = 980 variables (under SQLite limit)
+            chunk_size = 50000  # Process 50k rows at a time
+            insert_chunk = 140   # Insert 140 rows per SQL statement
+            columns = ['user_id', 'timestamp', 'latitude', 'longitude',
+                      'device_type', 'created_at', 'updated_at']
+
+            for i in range(0, total_rows, chunk_size):
+                chunk = df[columns].iloc[i:i + chunk_size]
+                chunk.to_sql('movements', conn, if_exists='append',
+                           index=False, method='multi', chunksize=insert_chunk)
+
+                progress = min(i + chunk_size, total_rows)
+                percent = (progress / total_rows) * 100
+                elapsed = (datetime.now() - start_time).total_seconds()
+                rate = progress / elapsed if elapsed > 0 else 0
+
+                print(f"\r  Progress: {progress:,}/{total_rows:,} "
+                      f"({percent:.1f}%) - {rate:,.0f} records/sec",
+                      end='', flush=True)
+
+            print()  # New line
+
+            # Restore normal settings
+            conn.execute("PRAGMA synchronous = NORMAL")
+            conn.execute("PRAGMA journal_mode = DELETE")
+            conn.commit()
+
+            elapsed = (datetime.now() - start_time).total_seconds()
+            minutes = elapsed / 60
+            rate = total_rows / elapsed if elapsed > 0 else 0
+            print(f"\n✓ Loaded {total_rows:,} movements in {minutes:.1f} minutes ({rate:,.0f} records/sec)")
+
+        overall_elapsed = (datetime.now() - overall_start).total_seconds()
+
+        print("\n" + "=" * 60)
+        print("✅ DATABASE LOADING COMPLETE")
+        print("=" * 60)
+        print(f"Total loading time: {overall_elapsed/60:.1f} minutes\n")
+
+    finally:
+        conn.close()
+
+
 def main():
     """Main ETL pipeline execution"""
+    # Check for --skip-db flag
+    skip_db = '--skip-db' in sys.argv
+
     print("\n" + "=" * 60)
     print(" " * 15 + "ETL PIPELINE - TASK 1")
     print(" " * 10 + "Data Loading and Preprocessing")
@@ -143,6 +292,12 @@ def main():
         }
         save_report(cleaning_report, f'cleaning_report_{timestamp}.json')
 
+        # Step 4: Load into Database (unless skipped)
+        if not skip_db:
+            load_into_database(cleaned_datasets)
+        else:
+            print("\n⏭️  Skipping database loading (--skip-db flag)")
+
         # Final Summary
         print("\n" + "=" * 60)
         print(" " * 20 + "✅ SUCCESS!")
@@ -152,8 +307,12 @@ def main():
         print("  ✓ Cleaned datasets saved to: data/cleaned/")
         print("  ✓ Data quality report saved to: etl/reports/")
         print("  ✓ Cleaning report saved to: etl/reports/")
+        if not skip_db:
+            print("  ✓ Database loaded with all cleaned data")
         print("\nNext Steps:")
         print("  • Review the quality reports")
+        if not skip_db:
+            print("  • Verify database: rails console")
         print("  • Proceed to Task 2: Exposure Calculation")
         print("\n" + "=" * 60)
 
