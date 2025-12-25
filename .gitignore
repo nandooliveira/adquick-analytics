@@ -99,3 +99,5 @@ tmp/bootsnap*
 
 # Ignore solid queue files
 /tmp/solid_queue*
+
+*.pyc

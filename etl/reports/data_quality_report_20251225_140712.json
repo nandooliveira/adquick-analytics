@@ -1,0 +1,310 @@
+{
+  "generated_at": "2025-12-25T14:07:10.831308",
+  "datasets": {
+    "movement_data": {
+      "missing_values": {
+        "dataset": "movement_data",
+        "total_rows": 4857000,
+        "columns_with_missing": {
+          "latitude": {
+            "count": 4868,
+            "percentage": 0.1
+          }
+        },
+        "total_missing_cells": 4868
+      },
+      "data_types": {
+        "dataset": "movement_data",
+        "columns": {
+          "user_id": {
+            "dtype": "object",
+            "unique_values": 5000,
+            "has_nulls": false
+          },
+          "timestamp": {
+            "dtype": "datetime64[ns, UTC-03:00]",
+            "unique_values": 603362,
+            "has_nulls": false
+          },
+          "latitude": {
+            "dtype": "float64",
+            "unique_values": 60001,
+            "has_nulls": true
+          },
+          "longitude": {
+            "dtype": "float64",
+            "unique_values": 60001,
+            "has_nulls": false
+          },
+          "device_type": {
+            "dtype": "object",
+            "unique_values": 2,
+            "has_nulls": false
+          }
+        }
+      },
+      "date_ranges": {
+        "dataset": "movement_data",
+        "date_columns": {
+          "timestamp": {
+            "min": "2025-11-19 14:56:03-03:00",
+            "max": "2025-11-26 14:56:12-03:00",
+            "range_days": 7,
+            "invalid_dates": 0
+          }
+        }
+      },
+      "outliers": {
+        "dataset": "movement_data",
+        "numeric_columns": {
+          "latitude": {
+            "count": 0,
+            "percentage": 0.0,
+            "min_value": 40.728,
+            "max_value": 40.788,
+            "mean": 40.75761996257192,
+            "median": 40.7577,
+            "std": 0.016011242807577073,
+            "lower_bound": 40.70472949999999,
+            "upper_bound": 40.81029350000001
+          },
+          "longitude": {
+            "count": 0,
+            "percentage": 0.0,
+            "min_value": -74.0155,
+            "max_value": -73.9555,
+            "mean": -73.98565131022298,
+            "median": -73.98736,
+            "std": 0.016302090068731998,
+            "lower_bound": -74.04074649999998,
+            "upper_bound": -73.9298545
+          }
+        }
+      },
+      "specific_checks": {
+        "dataset": "movement_data",
+        "issues": [
+          "Duplicate user-timestamp pairs: 33030"
+        ]
+      }
+    },
+    "play_logs": {
+      "missing_values": {
+        "dataset": "play_logs",
+        "total_rows": 345000,
+        "columns_with_missing": {
+          "unit_id": {
+            "count": 346,
+            "percentage": 0.1
+          },
+          "latitude": {
+            "count": 334,
+            "percentage": 0.1
+          }
+        },
+        "total_missing_cells": 680
+      },
+      "data_types": {
+        "dataset": "play_logs",
+        "columns": {
+          "play_log_id": {
+            "dtype": "object",
+            "unique_values": 345000,
+            "has_nulls": false
+          },
+          "unit_id": {
+            "dtype": "object",
+            "unique_values": 50,
+            "has_nulls": true
+          },
+          "campaign_id": {
+            "dtype": "object",
+            "unique_values": 4,
+            "has_nulls": false
+          },
+          "campaign_name": {
+            "dtype": "object",
+            "unique_values": 4,
+            "has_nulls": false
+          },
+          "play_start_time": {
+            "dtype": "datetime64[ns, UTC-03:00]",
+            "unique_values": 262948,
+            "has_nulls": false
+          },
+          "play_end_time": {
+            "dtype": "datetime64[ns, UTC-03:00]",
+            "unique_values": 263164,
+            "has_nulls": false
+          },
+          "latitude": {
+            "dtype": "float64",
+            "unique_values": 50,
+            "has_nulls": true
+          },
+          "longitude": {
+            "dtype": "float64",
+            "unique_values": 50,
+            "has_nulls": false
+          },
+          "radius_meters": {
+            "dtype": "int64",
+            "unique_values": 3,
+            "has_nulls": false
+          },
+          "budget": {
+            "dtype": "float64",
+            "unique_values": 4,
+            "has_nulls": false
+          }
+        }
+      },
+      "date_ranges": {
+        "dataset": "play_logs",
+        "date_columns": {
+          "play_start_time": {
+            "min": "2025-11-19 14:56:00-03:00",
+            "max": "2025-11-26 14:56:01-03:00",
+            "range_days": 7,
+            "invalid_dates": 0
+          },
+          "play_end_time": {
+            "min": "2025-11-19 14:56:24-03:00",
+            "max": "2025-11-26 14:57:01-03:00",
+            "range_days": 7,
+            "invalid_dates": 0
+          }
+        }
+      },
+      "outliers": {
+        "dataset": "play_logs",
+        "numeric_columns": {
+          "latitude": {
+            "count": 0,
+            "percentage": 0.0,
+            "min_value": 40.738084,
+            "max_value": 40.774652,
+            "mean": 40.75662215186006,
+            "median": 40.756751,
+            "std": 0.011221509188609015,
+            "lower_bound": 40.713558500000005,
+            "upper_bound": 40.7974825
+          },
+          "longitude": {
+            "count": 0,
+            "percentage": 0.0,
+            "min_value": -74.004106,
+            "max_value": -73.966035,
+            "mean": -73.98629723135942,
+            "median": -73.989769,
+            "std": 0.012750686527600351,
+            "lower_bound": -74.033233,
+            "upper_bound": -73.93833699999999
+          },
+          "radius_meters": {
+            "count": 0,
+            "percentage": 0.0,
+            "min_value": 30.0,
+            "max_value": 100.0,
+            "mean": 60.06217391304348,
+            "median": 50.0,
+            "std": 28.644092233224356,
+            "lower_bound": -75.0,
+            "upper_bound": 205.0
+          },
+          "budget": {
+            "count": 0,
+            "percentage": 0.0,
+            "min_value": 40000.0,
+            "max_value": 120000.0,
+            "mean": 71196.21739130435,
+            "median": 50000.0,
+            "std": 30906.383059505635,
+            "lower_bound": -12500.0,
+            "upper_bound": 127500.0
+          }
+        }
+      },
+      "specific_checks": {
+        "dataset": "play_logs",
+        "issues": []
+      }
+    },
+    "campaigns": {
+      "missing_values": {
+        "dataset": "campaigns",
+        "total_rows": 4,
+        "columns_with_missing": {},
+        "total_missing_cells": 0
+      },
+      "data_types": {
+        "dataset": "campaigns",
+        "columns": {
+          "campaign_id": {
+            "dtype": "object",
+            "unique_values": 4,
+            "has_nulls": false
+          },
+          "campaign_name": {
+            "dtype": "object",
+            "unique_values": 4,
+            "has_nulls": false
+          },
+          "start_date": {
+            "dtype": "datetime64[ns]",
+            "unique_values": 1,
+            "has_nulls": false
+          },
+          "end_date": {
+            "dtype": "datetime64[ns]",
+            "unique_values": 1,
+            "has_nulls": false
+          },
+          "budget": {
+            "dtype": "float64",
+            "unique_values": 4,
+            "has_nulls": false
+          },
+          "target_demographic": {
+            "dtype": "object",
+            "unique_values": 4,
+            "has_nulls": false
+          }
+        }
+      },
+      "date_ranges": {
+        "dataset": "campaigns",
+        "date_columns": {
+          "start_date": {
+            "min": "2025-10-27 00:00:00",
+            "max": "2025-10-27 00:00:00",
+            "range_days": 0,
+            "invalid_dates": 0
+          },
+          "end_date": {
+            "min": "2025-12-01 00:00:00",
+            "max": "2025-12-01 00:00:00",
+            "range_days": 0,
+            "invalid_dates": 0
+          }
+        }
+      },
+      "outliers": {
+        "dataset": "campaigns",
+        "numeric_columns": {
+          "budget": {
+            "count": 0,
+            "percentage": 0.0,
+            "min_value": 40000.0,
+            "max_value": 120000.0,
+            "mean": 71250.0,
+            "median": 62500.0,
+            "std": 35677.95771434608,
+            "lower_bound": -10625.0,
+            "upper_bound": 144375.0
+          }
+        }
+      }
+    }
+  }
+}
