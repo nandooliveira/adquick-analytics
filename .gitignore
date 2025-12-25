@@ -111,3 +111,8 @@ etl/venv/
 etl/reports/*.json
 etl/reports/*.txt
 etl/reports/*.csv
+
+# Large data files (>100MB)
+data/movement_data.csv
+data/cleaned/movement_data_clean.csv
+etl/reports/exposures_*.csv
