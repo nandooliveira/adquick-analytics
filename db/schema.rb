@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_12_25_171235) do
+ActiveRecord::Schema[8.0].define(version: 2025_12_25_182937) do
   create_table "campaigns", force: :cascade do |t|
     t.string "campaign_id"
     t.string "name"
@@ -21,6 +21,27 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_25_171235) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["campaign_id"], name: "index_campaigns_on_campaign_id", unique: true
+  end
+
+  create_table "exposures", force: :cascade do |t|
+    t.string "user_id", null: false
+    t.datetime "timestamp", null: false
+    t.decimal "latitude", precision: 10, scale: 6, null: false
+    t.decimal "longitude", precision: 10, scale: 6, null: false
+    t.string "play_log_id", null: false
+    t.string "campaign_id", null: false
+    t.string "campaign_name", null: false
+    t.string "unit_id"
+    t.decimal "budget", precision: 12, scale: 2
+    t.decimal "distance_meters", precision: 10, scale: 2
+    t.string "device_type"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["campaign_name"], name: "index_exposures_on_campaign_name"
+    t.index ["latitude", "longitude"], name: "index_exposures_on_location"
+    t.index ["play_log_id"], name: "index_exposures_on_play_log_id"
+    t.index ["timestamp"], name: "index_exposures_on_timestamp"
+    t.index ["user_id"], name: "index_exposures_on_user_id"
   end
 
   create_table "movements", force: :cascade do |t|

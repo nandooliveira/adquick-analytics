@@ -1,0 +1,65 @@
+{
+  "total_exposures": 1746081,
+  "unique_users_per_campaign": {
+    "Brand Awareness": 5000,
+    "Holiday Special": 5000,
+    "Summer Sale": 5000,
+    "Tech Launch": 5000
+  },
+  "exposure_frequency": {
+    "Brand Awareness": 88.195,
+    "Holiday Special": 85.557,
+    "Summer Sale": 89.9836,
+    "Tech Launch": 85.4806
+  },
+  "geographic_coverage": {
+    "Brand Awareness": 4740,
+    "Holiday Special": 4809,
+    "Summer Sale": 4756,
+    "Tech Launch": 4805
+  },
+  "hourly_distribution": {
+    "0": 71135,
+    "1": 68569,
+    "2": 71786,
+    "3": 78305,
+    "4": 72358,
+    "5": 68409,
+    "6": 76900,
+    "7": 73493,
+    "8": 74136,
+    "9": 70472,
+    "10": 73858,
+    "11": 59988,
+    "12": 67627,
+    "13": 78810,
+    "14": 65879,
+    "15": 73752,
+    "16": 73549,
+    "17": 78148,
+    "18": 69124,
+    "19": 73566,
+    "20": 64142,
+    "21": 82836,
+    "22": 78933,
+    "23": 80306
+  },
+  "daily_distribution": {
+    "Friday": 249731,
+    "Monday": 238509,
+    "Saturday": 258672,
+    "Sunday": 248768,
+    "Thursday": 261811,
+    "Tuesday": 254127,
+    "Wednesday": 234463
+  },
+  "campaign_efficiency": {
+    "Brand Awareness": 5.879666666666667,
+    "Holiday Special": 10.694625,
+    "Summer Sale": 8.99836,
+    "Tech Launch": 3.5616916666666665
+  },
+  "play_log_utilization": 9.521665892193308,
+  "total_reach": 5000,
+  "avg_frequency": 349.2162
+}
