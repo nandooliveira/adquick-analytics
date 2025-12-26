@@ -1,2 +1,5 @@
 *.csv filter=lfs diff=lfs merge=lfs -text
+data/*.csv filter=lfs diff=lfs merge=lfs -text
+data/cleaned/*.csv filter=lfs diff=lfs merge=lfs -text
+etl/reports/*.csv filter=lfs diff=lfs merge=lfs -text
 *.parquet filter=lfs diff=lfs merge=lfs -text
